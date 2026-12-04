@@ -311,6 +311,7 @@ public class Scene1Manager : MonoBehaviour
         yield return new WaitForSecondsRealtime(1);
         // Continue once player reaches desired location again
         massObject.transform.position = new Vector3(0, 0, 0);
+        massObject.transform.GetComponent<Rigidbody>().velocity = new Vector3(0, 0, 0);
         Debug.Log("Nice job.");
         player.GetComponent<NarrationManager>().PlayClipWithSubtitles("Chapter1Scene1\\2_move_an_object_2");
         yield return new WaitForSecondsRealtime(2);
