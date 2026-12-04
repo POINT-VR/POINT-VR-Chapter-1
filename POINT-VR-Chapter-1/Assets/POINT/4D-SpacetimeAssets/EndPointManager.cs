@@ -17,6 +17,13 @@ public class EndPointManager : MonoBehaviour
     [Header("Endpoint guiding arrow")]
     [SerializeField] private GameObject examplePathEndpointContainer = null;
     [SerializeField] private EndpointGuideArrow guideArrow = null;
+    public EndpointGuideArrow GuideArrow
+    {
+        get
+        {
+            return guideArrow;
+        }
+    }
     [SerializeField] private float distanceThreshold = 0.001f;
 
     /// <summary>
@@ -111,6 +118,12 @@ public class EndPointManager : MonoBehaviour
                         if (endPath[i] != comparePoints[i])
                         {
                             samePath = false; // sets samePath to false if any of the points up to this point do not match (AKA different path)
+
+                            if (guideArrow.gameObject.activeSelf)
+                            {
+                                guideArrow.gameObject.SetActive(false); // Guide arrow should only be active once on second iteration
+                            }
+
                             break;
                         }
                     }
@@ -203,10 +216,18 @@ public class EndPointManager : MonoBehaviour
         Spawn();
         isActive = true;
 
-        if (comparePoints.Count < 1 && examplePathEndpointContainer != null && guideArrow != null)
+        if (examplePathEndpointContainer != null && guideArrow != null)
         {
             guideArrow.gameObject.SetActive(true);
-            guideArrow.CurrentEndpointPos = examplePathEndpointContainer.transform.GetChild(currentExamplePathIndex).transform.position;
+
+            if (comparePoints.Count < 1) // First round (follow example path)
+            {
+                guideArrow.CurrentEndpointPos = examplePathEndpointContainer.transform.GetChild(currentExamplePathIndex).transform.position;
+            }
+            else // Second round (different path)
+            {
+                guideArrow.CurrentEndpointPos = comparePoints[0].Equals(Vector3.right) ? Vector3.up : Vector3.right;
+            }
         }
     }
 

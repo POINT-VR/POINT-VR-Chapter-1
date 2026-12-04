@@ -288,10 +288,11 @@ public class Scene1Manager : MonoBehaviour
                 break;
             }
 
-            // Disables everything but the final endpoint and final coordinates
+            // Disables everything but the guide arrow, final endpoint and final coordinates
             examplePath.transform.GetChild(i).gameObject.SetActive(false);
         }
 
+        endPointManager.GuideArrow.gameObject.SetActive(true);
         finalCoordsText.gameObject.SetActive(true);
         if (endpointContainer != null)
         {
